@@ -1,38 +1,35 @@
-Tienda API
+# Tienda API
 
 API REST para gestionar proveedores, tiendas, productos y stock, construida con FastAPI, SQLModel y PostgreSQL.
 
-Tabla de Contenidos
+---
 
-Tecnologías
+## Tabla de Contenidos
 
-Estructura del proyecto
+- Tecnologías
+- Estructura del proyecto
+- Instalación
+- Configuración
+- Ejecutar el proyecto
+- Endpoints disponibles
+- Notas y recomendaciones
 
-Instalación
+---
 
-Configuración
+## Tecnologías
 
-Ejecutar el proyecto
+- Python 3.11+
+- FastAPI
+- SQLModel (ORM sobre SQLAlchemy)
+- PostgreSQL
+- Pydantic (para validación de datos)
+- Uvicorn (servidor ASGI)
 
-Endpoints disponibles
+---
 
-Notas y recomendaciones
+## Estructura del proyecto
 
-Tecnologías
-
-Python 3.11+
-
-FastAPI
-
-SQLModel (ORM sobre SQLAlchemy)
-
-PostgreSQL
-
-Pydantic (para validación de datos)
-
-Uvicorn (servidor ASGI)
-
-Estructura del proyecto
+```bash
 tienda_app/
 │
 ├── app/
@@ -45,8 +42,8 @@ tienda_app/
 │   │   └── schemas.py          # Schemas Pydantic para requests/responses
 │   ├── db/                     # Conexión y setup de base de datos
 │   │   ├── __init__.py
-│   │   ├── session.py           # Engine y Session
-│   │   └── init_db.py           # Crear tablas
+│   │   ├── session.py          # Engine y Session
+│   │   └── init_db.py          # Crear tablas
 │   ├── routers/                # Endpoints separados por recurso
 │   │   ├── __init__.py
 │   │   ├── proveedores.py
@@ -58,118 +55,121 @@ tienda_app/
 ├── .env                        # Variables de entorno (no subir a GitHub)
 ├── requirements.txt
 └── README.md
+```
 
-Instalación
+---
+
+## Instalación
 
 Clonar el repositorio:
 
+```bash
 git clone <URL_DEL_REPOSITORIO>
 cd tienda_app
-
+```
 
 Crear y activar el entorno virtual:
 
+```bash
 python -m venv venv
-# Windows
-venv\Scripts\activate
-# macOS/Linux
-source venv/bin/activate
+```
 
+Windows:
+```bash
+venv\Scripts\activate
+```
+
+macOS / Linux:
+```bash
+source venv/bin/activate
+```
 
 Instalar dependencias:
 
+```bash
 pip install -r requirements.txt
+```
 
-Configuración
+---
 
-Crea un archivo .env en la raíz con las siguientes variables:
+## Configuración
 
+Crea un archivo `.env` en la raíz con las siguientes variables:
+
+```env
 POSTGRES_USER=tu_usuario
 POSTGRES_PASSWORD=tu_password
 POSTGRES_HOST=localhost
 POSTGRES_PORT=5432
 POSTGRES_DB=tienda_db
 DEBUG=True
+```
 
+Cambia `tu_usuario` y `tu_password` según tu configuración de PostgreSQL.
 
-Cambia tu_usuario y tu_password según tu configuración de PostgreSQL.
+---
 
-Ejecutar el proyecto
+## Ejecutar el proyecto
 
 Inicia la base de datos PostgreSQL.
 
 Ejecuta la app con Uvicorn:
 
+```bash
 uvicorn app.main:app --reload
-
+```
 
 Accede a la documentación automática de FastAPI:
 
+```
 http://127.0.0.1:8000/docs
+```
 
-Endpoints disponibles
-Proveedores
+---
 
-POST /proveedores/ – Crear proveedor
+## Endpoints disponibles
 
-GET /proveedores/ – Listar proveedores
+### Proveedores
 
-GET /proveedores/{id} – Obtener proveedor por ID
+POST /proveedores/ – Crear proveedor  
+GET /proveedores/ – Listar proveedores  
+GET /proveedores/{id} – Obtener proveedor por ID  
+GET /proveedores/nombre/ – Buscar por nombre  
+PATCH /proveedores/{id} – Actualizar proveedor  
+DELETE /proveedores/{id} – Eliminar proveedor  
 
-GET /proveedores/nombre/ – Buscar por nombre
+### Tiendas
 
-PATCH /proveedores/{id} – Actualizar proveedor
+POST /tiendas/ – Crear tienda  
+GET /tiendas/ – Listar tiendas  
+GET /tiendas/{id} – Obtener tienda por ID  
+GET /tiendas/nombre/ – Buscar por nombre  
+PATCH /tiendas/{id} – Actualizar tienda  
+DELETE /tiendas/{id} – Eliminar tienda  
 
-DELETE /proveedores/{id} – Eliminar proveedor
+### Productos
 
-Tiendas
+POST /productos/ – Crear producto  
+GET /productos/ – Listar productos  
+GET /productos/{id} – Obtener producto por ID  
+GET /productos/nombre/ – Buscar por nombre  
+PATCH /productos/{id} – Actualizar producto  
+DELETE /productos/{id} – Eliminar producto  
 
-POST /tiendas/ – Crear tienda
+### Stock Tienda-Producto
 
-GET /tiendas/ – Listar tiendas
+POST /tiendas/{tienda_id}/productos/{producto_id} – Añadir producto a tienda  
+GET /tiendas/{tienda_id}/productos – Listar productos de una tienda  
+PATCH /tiendas/{tienda_id}/productos/{producto_id} – Actualizar stock  
+DELETE /tiendas/{tienda_id}/productos/{producto_id} – Eliminar producto de tienda  
 
-GET /tiendas/{id} – Obtener tienda por ID
+---
 
-GET /tiendas/nombre/ – Buscar por nombre
+## Notas y recomendaciones
 
-PATCH /tiendas/{id} – Actualizar tienda
-
-DELETE /tiendas/{id} – Eliminar tienda
-
-Productos
-
-POST /productos/ – Crear producto
-
-GET /productos/ – Listar productos
-
-GET /productos/{id} – Obtener producto por ID
-
-GET /productos/nombre/ – Buscar por nombre
-
-PATCH /productos/{id} – Actualizar producto
-
-DELETE /productos/{id} – Eliminar producto
-
-Stock Tienda-Producto
-
-POST /tiendas/{tienda_id}/productos/{producto_id} – Añadir producto a tienda
-
-GET /tiendas/{tienda_id}/productos – Listar productos de una tienda
-
-PATCH /tiendas/{tienda_id}/productos/{producto_id} – Actualizar stock
-
-DELETE /tiendas/{tienda_id}/productos/{producto_id} – Eliminar producto de tienda
-
-Notas y recomendaciones
-
-Todos los modelos usan ORM (SQLModel) para relaciones y consultas limpias.
-
-Se recomienda usar PostgreSQL para aprovechar índices, relaciones y consultas avanzadas.
-
-Los endpoints de búsqueda usan ilike para no distinguir mayúsculas/minúsculas.
-
-Se usa Session de SQLModel para transacciones (commit, refresh).
-
-Añade .env a .gitignore si subes el proyecto a GitHub.
-
-Para desarrollo rápido, puedes usar DEBUG=True; en producción conviene desactivarlo.
+- Todos los modelos usan ORM (SQLModel) para relaciones y consultas limpias.
+- Se recomienda usar PostgreSQL para aprovechar índices, relaciones y consultas avanzadas.
+- Los endpoints de búsqueda usan `ilike` para no distinguir mayúsculas/minúsculas.
+- Se usa Session de SQLModel para transacciones (commit, refresh).
+- Añade `.env` a `.gitignore` si subes el proyecto a GitHub.
+- Para desarrollo rápido, puedes usar `DEBUG=True`; en producción conviene desactivarlo.
